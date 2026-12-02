@@ -1,9 +1,12 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>野簿 · 现场记录</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/site">业务模块</a><h1>野簿 · 现场记录</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
+</head><body><main><header><a id="biz-link" href="/site">业务模块</a><h1>野簿 · 现场记录</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p>
+<div id="net-state" class="net-state" aria-live="polite"></div></header>
+<output id="status" aria-live="polite"></output>
+<section>
   <h2>现场观察</h2>
+  <div id="draft-banner" class="banner" hidden></div>
   <form id="form">
     <label
       >点位名称<input
@@ -19,14 +22,35 @@
       <button id="locate" class="secondary" type="button">记录当前位置</button
       ><small id="location"></small>
     </div>
-    <p><button>保存到本机</button></p>
+    <div class="controls form-actions">
+      <button id="save" type="button">保存到本机</button>
+      <a id="verify-link" class="button secondary" role="button" href="#">带草稿和点位去核对</a>
+    </div>
+    <p class="hint" id="verify-hint"></p>
   </form>
 </section>
 <section>
   <div class="controls">
-    <h2>本机日志</h2>
+    <h2>待访问入口</h2>
+  </div>
+  <p class="hint">填写了点位、尚未受理的草稿都在这里，可带着笔记和实测坐标去点位工作台核对，核对后返回继续处理这份表单。</p>
+  <div id="pending"></div>
+</section>
+<section>
+  <div class="controls">
+    <h2>本机日志（已受理）</h2>
     <button id="export" class="secondary">导出日志</button>
   </div>
+  <p class="hint">已保存的旧观察按原地点留痕，不会被新的点位确认覆盖。</p>
   <div id="items"></div>
+</section>
+<section class="demo">
+  <h2>联网状态（演示）</h2>
+  <p class="hint">现场设备以真实网络为准；这里可手工模拟断网/恢复，验证离线保存、待核实请求与联网取回的完整流程。</p>
+  <div class="controls" id="net-controls">
+    <button type="button" class="secondary" data-net="auto">跟随设备</button>
+    <button type="button" class="secondary" data-net="online">模拟联网</button>
+    <button type="button" class="secondary" data-net="offline">模拟断网</button>
+  </div>
 </section>
 </main><script type="module" src="./main.js"></script></body></html>

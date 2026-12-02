@@ -134,6 +134,153 @@ details {
 summary {
   cursor: pointer;
 }
+.net-state {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.net-state.online {
+  background: #e3f1ea;
+  color: #14603f;
+}
+.net-state.offline {
+  background: #fbead9;
+  color: #8a4b12;
+}
+.banner {
+  border: 1px solid #9fc3b6;
+  background: #edf6f1;
+  color: #1d4f3e;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+}
+.banner.warning {
+  border-color: #d9a86c;
+  background: #fdf3e6;
+  color: #7c4310;
+}
+.banner.ok {
+  border-color: #8fbfa6;
+  background: #e9f6ee;
+}
+.banner p {
+  margin: 4px 0;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-fresh,
+.badge-available {
+  background: #e6eef0;
+  color: #31515a;
+}
+.badge-failed,
+.badge-withdrawn,
+.badge-pending {
+  background: #fbe4d3;
+  color: #8a4310;
+}
+.badge-saved,
+.badge-confirmed {
+  background: #dcefe3;
+  color: #14603f;
+}
+.row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.form-actions {
+  margin-top: 12px;
+}
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 44px;
+}
+a.button.disabled,
+a.button[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ok-text {
+  color: #14603f;
+}
+.warn-text {
+  color: #8a4310;
+}
+.demo {
+  background: #f7faf8;
+}
+#net-controls .active {
+  border-color: var(--accent);
+  background: #dcefe3;
+}
+.point-option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-weight: 600;
+}
+.point-option input {
+  width: auto;
+  flex: none;
+  min-height: 20px;
+}
+.point-name {
+  flex: 1;
+}
+article.withdrawn {
+  background: #fdf6ef;
+}
+article.selected {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+article {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+}
+.summary dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+.summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 520px) {
   header a {
     float: none;

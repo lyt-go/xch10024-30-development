@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#166554"><title>点位工作台 · 核对观察点位</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
+</head><body><main>
+<header>
+  <a id="back-link" href="./index.html">返回现场观察</a>
+  <h1>点位工作台</h1>
+  <p>带着草稿和实测坐标来核对观察点位；确认后返回现场观察继续保存这份表单。</p>
+  <div id="net-state" class="net-state" aria-live="polite"></div>
+</header>
+<output id="status" aria-live="polite"></output>
+
+<section id="draft-section">
+  <h2>本次核对的草稿</h2>
+  <div id="draft-summary"></div>
+</section>
+
+<section>
+  <h2>确认观察点位</h2>
+  <div id="withdrawn-banner" class="banner warning" hidden></div>
+  <div id="request-banner" class="banner" hidden></div>
+  <div id="point-list"></div>
+  <div class="controls form-actions">
+    <button id="confirm" type="button">确认观察点位</button>
+    <button id="reselect" class="secondary" type="button" hidden>另选点位并重新核对</button>
+    <button id="retry" class="secondary" type="button" hidden>联网后按原请求取回结果</button>
+  </div>
+</section>
+
+<section>
+  <h2>核对记录</h2>
+  <div id="confirmations"></div>
+</section>
+
+<section class="demo">
+  <h2>联网状态（演示）</h2>
+  <p class="hint">断网时确认请求先写本机并保留原事项；联网后可按原请求取回核实结果，不会重复确认点位。</p>
+  <div class="controls" id="net-controls">
+    <button type="button" class="secondary" data-net="auto">跟随设备</button>
+    <button type="button" class="secondary" data-net="online">模拟联网</button>
+    <button type="button" class="secondary" data-net="offline">模拟断网</button>
+  </div>
+</section>
+</main><script type="module" src="./verify.js"></script></body></html>
